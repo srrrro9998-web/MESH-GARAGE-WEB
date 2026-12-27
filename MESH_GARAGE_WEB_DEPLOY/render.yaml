@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mesh-garage
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: MESH_PUBLIC_SITE
+        value: "true"
+      - key: MESH_DATA_DIR
+        value: /tmp/mesh-data
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production

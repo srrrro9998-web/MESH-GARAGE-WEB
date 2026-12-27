@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MESH GARAGE</title>
+<style>
+:root{--bg:#090c11;--panel:#121923;--panel2:#182331;--line:#293849;--cyan:#39c5ff;--blue:#4388ff;--text:#f4f7fb;--muted:#98a9bb;--green:#6ce0b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#173954 0,transparent 38%),var(--bg);color:var(--text);font-family:Segoe UI,Tahoma,Arial}
+header{position:sticky;top:0;z-index:5;background:#090c11eF;backdrop-filter:blur(12px);padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:950;letter-spacing:2px;color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
+nav{display:flex;gap:20px;color:#dce8f3;font-size:13px}nav a{color:inherit;text-decoration:none}
+main{max-width:1200px;margin:30px auto;padding:0 20px}.hero{min-height:260px;border:1px solid #31516b;border-radius:24px;padding:36px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#122537,#10151d 70%);overflow:hidden}.hero h1{font-size:clamp(30px,4vw,48px);margin:0 0 12px}.hero p{color:var(--muted);max-width:560px;line-height:1.8}.heroArt{font-size:100px;filter:drop-shadow(0 14px 20px #0008)}
+.btn{border:0;border-radius:10px;padding:13px 20px;font-weight:900;background:linear-gradient(90deg,var(--cyan),#78e3ff);color:#06121b;cursor:pointer}.btn.secondary{background:#253447;color:#e6f4ff;border:1px solid #3a5068}.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:30px 0 15px}.sectionHead h2{margin:0}.sectionHead p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:17px;padding:20px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#4e8eb9}.visual{height:105px;border-radius:12px;background:linear-gradient(135deg,#1e3b53,#111923);display:grid;place-items:center;font-size:52px;margin-bottom:15px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.pill{display:inline-block;border:1px solid #34546d;border-radius:99px;padding:5px 9px;color:#b9e9ff;font-size:11px;margin-bottom:10px}
+.installPanel{margin-top:25px;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--panel)}label{display:block;color:#d7e5f2;margin:13px 0 7px}input[type=text]{width:100%;background:#080c12;border:1px solid var(--line);color:white;padding:13px;border-radius:9px;direction:ltr;text-align:left}.drop{border:2px dashed #3a7397;border-radius:15px;padding:25px;text-align:center;background:#0d1721;margin:16px 0}.drop strong{font-size:18px}.drop small{display:block;color:var(--muted);line-height:1.8;margin:8px}.fileRow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}.note{color:#f4c879;font-size:12px;line-height:1.8}.result{white-space:pre-wrap;background:#070a0f;padding:14px;border-radius:10px;margin-top:15px;display:none;direction:ltr;text-align:left;color:#b8e5ff;overflow-wrap:anywhere}.history{margin-top:20px}.historyItem{padding:12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.historyItem b{color:#e8f4ff}footer{text-align:center;color:var(--muted);padding:35px}
+
+.carCard{overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:17px;transition:.2s}.carCard:hover{border-color:#4e8eb9;transform:translateY(-3px)}.carPhoto{display:block;width:100%;height:190px;object-fit:cover;background:#080c12}.carInfo{padding:17px}.carInfo h3{margin:3px 0 8px}.carInfo p{min-height:42px;color:var(--muted);font-size:13px;line-height:1.7}.carActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.carActions .btn{flex:1;text-align:center;text-decoration:none;font-size:12px;padding:11px 12px}.carActions .deleteCar{flex-basis:100%;background:#5a2028;color:#ffe7e9;border:1px solid #8c3541}.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:24px}input[type=file]{display:block;width:100%;background:#080c12;border:1px solid var(--line);color:var(--muted);padding:10px;border-radius:9px}
+
+@media(max-width:650px){nav{display:none}.hero{padding:23px}.heroArt{font-size:65px}}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header><div><div class="logo">MESH GARAGE</div><div class="tag">BEAMNG MOD LIBRARY · DOWNLOADS</div></div><nav><a href="#catalog">السيارات</a><a href="#addCar">إضافة سيارة</a></nav><button class="btn secondary" id="adminBtn" type="button">دخول المدير</button><span class="pill">V2 · ONLINE</span></header>
+<main>
+<section class="hero"><div><span class="pill">YOUR MODS · YOUR GARAGE</span><h1>مرآب موداتك.<br>كل شيء بمكانه.</h1><p>استعرض سيارات BeamNG.drive، شاهد الصور وحمّل ملفات المودات مباشرة.</p><a href="#catalog"><button class="btn">تصفح السيارات　↙</button></a></div><div class="heroArt">🏎️</div></section>
+<section id="catalog"><div class="sectionHead"><div><h2>مكتبة سياراتي</h2><p>تصفح السيارات وحمّل ملفاتها المضغوطة.</p></div></div>
+<div class="sectionHead"><div><h3>سياراتي</h3><p>السيارات المتاحة للتحميل من المكتبة.</p></div><span class="pill" id="carCount">0 سيارة</span></div>
+<div class="grid" id="carGrid"><div class="card empty">لا توجد سيارات منشورة حالياً.</div></div>
+</section>
+<section id="addCar" class="installPanel" hidden><div class="sectionHead"><div><h2>إضافة سيارة إلى المكتبة</h2><p>أضف اسم السيارة وصورتها وملفها المضغوط مرة واحدة.</p></div><span class="pill">MY CAR LIBRARY</span></div>
+<form id="carForm"><label for="carName">اسم السيارة</label><input id="carName" name="name" type="text" maxlength="80" placeholder="مثال: BMW M5 F90" required>
+<label for="carDescription">وصف مختصر</label><input id="carDescription" name="description" type="text" maxlength="240" placeholder="اكتب وصف السيارة (اختياري)">
+<label for="carCategory">القسم</label><input id="carCategory" name="category" type="text" maxlength="50" placeholder="مثال: سيارات رياضية">
+<label for="carImage">صورة السيارة</label><input id="carImage" name="image" type="file" accept=".jpg,.jpeg,.png,.webp" required>
+<label for="carArchive">ملف السيارة</label><input id="carArchive" name="archive" type="file" accept=".zip,.rar,.7z" required>
+<p class="note">لوحة إضافة السيارات خاصة بالمدير. اختر صورة السيارة وملف ZIP أو RAR أو 7Z لنشرهما للزوار.</p>
+<button class="btn" id="addCarBtn" type="submit">إضافة إلى مكتبتي</button><div id="carFormResult" class="result" aria-live="polite"></div></form></section>
+
+</main><footer>MESH GARAGE V2 · Built for BeamNG.drive mod organization</footer>
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+
+const adminBtn=document.getElementById('adminBtn');
+const addCarPanel=document.getElementById('addCar');
+let isAdminMode=false;
+async function refreshAdminStatus(){
+  try{const r=await fetch('/api/admin/status');const s=await r.json();isAdminMode=!!s.authenticated;addCarPanel.hidden=!isAdminMode;adminBtn.textContent=isAdminMode?'خروج المدير':'دخول المدير';}
+  catch{isAdminMode=false;addCarPanel.hidden=true;}
+  await loadCars();
+}
+adminBtn.addEventListener('click',async()=>{
+  const status=await (await fetch('/api/admin/status')).json();
+  if(status.authenticated){await fetch('/api/admin/logout',{method:'POST'});await refreshAdminStatus();return;}
+  const password=prompt(status.configured?'أدخل كلمة مرور المدير:':'أنشئ كلمة مرور المدير لأول مرة (8 أحرف على الأقل):');
+  if(password===null)return;
+  const endpoint=status.configured?'/api/admin/login':'/api/admin/setup';
+  try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر تسجيل الدخول');await refreshAdminStatus();if(!status.configured)alert('تم إنشاء حساب المدير. احتفظ بكلمة المرور ولا تشاركها.');}
+  catch(e){alert(e.message);}
+});
+refreshAdminStatus();
+
+const carGrid=document.getElementById('carGrid');
+async function loadCars(){
+  try{
+    const r=await fetch('/api/cars'); if(!r.ok) throw new Error('تعذر تحميل مكتبة السيارات');
+    const cars=await r.json(); document.getElementById('carCount').textContent=`${cars.length} سيارة`;
+    carGrid.innerHTML=cars.length?cars.map(c=>`<article class="carCard"><img class="carPhoto" src="${esc(c.imageUrl)}" alt="${esc(c.name)}"><div class="carInfo"><span class="pill">${esc(c.category||'سيارات')}</span><h3>${esc(c.name)}</h3><p>${esc(c.description||'لا يوجد وصف لهذه السيارة.')}</p><div class="carActions"><a class="btn secondary downloadCar" href="${esc(c.archiveUrl)}">تحميل الملف</a>${isAdminMode?`<button class="btn deleteCar" data-id="${esc(c.id)}">🗑 حذف السيارة</button>`:''}</div></div></article>`).join(''):'<div class="card empty">لا توجد سيارات بعد. أضف أول سيارة من النموذج أدناه.</div>';
+    carGrid.querySelectorAll('.deleteCar').forEach(b=>b.addEventListener('click',()=>deleteCatalogCar(b.dataset.id,b)));
+  }catch(e){carGrid.innerHTML=`<div class="card empty">${esc(e.message)}</div>`}
+}
+
+async function deleteCatalogCar(id,button){
+  if(!isAdminMode){alert('حذف السيارات متاح للمدير فقط.');return;}
+  const card=button.closest('.carCard');
+  const name=card?.querySelector('h3')?.textContent||'هذه السيارة';
+  if(!confirm(`هل أنت متأكد من حذف «${name}» من مكتبة MESH GARAGE؟\nسيتم حذف صورتها وملفها المضغوط من المكتبة. هذا لا يزيل نسخة سبق تثبيتها داخل اللعبة.`))return;
+  button.disabled=true;button.textContent='جارٍ الحذف...';
+  try{
+    const r=await fetch(`/api/cars/${encodeURIComponent(id)}`,{method:'DELETE'});
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر حذف السيارة');
+    await loadCars();
+    if(d.warning)alert(d.warning);else alert('تم حذف السيارة من المكتبة بنجاح.');
+  }catch(e){alert(e.message);button.disabled=false;button.textContent='🗑 حذف السيارة';}
+}
+
+document.getElementById('carForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  // Capture the form before the first await; event.currentTarget is cleared after dispatch.
+  const form=e.currentTarget;
+  const submit=document.getElementById('addCarBtn'),status=document.getElementById('carFormResult');
+  const adminStatus=await (await fetch('/api/admin/status')).json();if(!adminStatus.authenticated){alert('إضافة السيارات للمدير فقط. سجّل الدخول أولاً.');await refreshAdminStatus();return;}
+  submit.disabled=true;submit.textContent='جارٍ حفظ السيارة...';status.style.display='block';status.textContent='جارٍ إضافة السيارة إلى مكتبتك...';
+  try{const r=await fetch('/api/cars',{method:'POST',body:new FormData(form)});const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذرت إضافة السيارة');status.textContent='تمت إضافة السيارة بنجاح إلى مكتبتك.';form.reset();await loadCars()}
+  catch(err){status.textContent='ERROR: '+err.message}
+  finally{submit.disabled=false;submit.textContent='إضافة إلى مكتبتي'}
+});
+
+loadCars();
+</script></body></html>
